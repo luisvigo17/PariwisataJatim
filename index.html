@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Wisata &amp; Perhotelan Jawa Timur (2021–2026)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(14, 165, 233, 0.65); }
+    /* Parallax Hero layers */
+    .hero-bg-layer {
+      background-image: radial-gradient(circle at 20% 25%, rgba(14, 165, 233, 0.25), transparent 45%),
+                        radial-gradient(circle at 80% 30%, rgba(20, 184, 166, 0.22), transparent 45%),
+                        radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.20), transparent 50%);
+      will-change: transform;
+    }
+    .grid-pattern {
+      background-size: 36px 36px;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    }
+    /* Horizontal snap carousel */
+    .snap-carousel {
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .snap-card { scroll-snap-align: start; }
+    /* Drawer transitions */
+    #insightDrawer { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    #insightBackdrop { transition: opacity 0.25s ease; }
+    /* Hide scrollbar utility */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-300">
+
+  <!-- Scroll Progress Bar -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-sky-500 via-teal-400 to-indigo-500 z-50 transition-all duration-75" style="width: 0%;"></div>
+
+  <!-- Top Sticky Navbar -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-teal-500 flex items-center justify-center text-white font-black shadow-lg shadow-sky-500/25 shrink-0">
+          JT
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">Wisata &amp; Perhotelan Jatim</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">38 Kab/Kota • Wisnus &amp; TPK Hotel 2021–2026*</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="openEmbedBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-500 hover:to-teal-500 text-white shadow-md shadow-sky-500/20 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          <span class="hidden sm:inline">Salin Kode Google Sites</span>
+          <span class="sm:hidden">Embed</span>
+        </button>
+        <button id="themeToggle" aria-label="Toggle Dark/Light Mode" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-sm transition cursor-pointer">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Multi-layer Parallax Hero -->
+  <section id="heroSection" class="relative overflow-hidden border-b border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-950">
+    <div id="heroParallaxBg" class="hero-bg-layer absolute inset-0 pointer-events-none"></div>
+    <div class="grid-pattern absolute inset-0 pointer-events-none opacity-70"></div>
+    <div id="heroFloatOrb" class="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-teal-500/15 blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 mb-4">
+            <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+            Website Statistik Interaktif • Update TPK 2025 &amp; 2026* (s.d. Okt)
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+            Website Wisata &amp; Perhotelan
+            <span class="bg-gradient-to-r from-sky-500 via-teal-400 to-indigo-500 bg-clip-text text-transparent">Jawa Timur (2021–2026)</span>
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            Eksplorasi menyeluruh pergerakan wisatawan nusantara (Wisnus) di <strong>38 Kabupaten/Kota</strong> dan Tingkat Penghunian Kamar (TPK) Hotel Bintang Jawa Timur dibandingkan rata-rata nasional serta provinsi unggulan Indonesia.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <div class="px-3.5 py-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 backdrop-blur">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">TPK Jatim 2025</p>
+            <p class="text-lg font-black text-sky-600 dark:text-sky-400">49,28% <span class="text-[11px] font-semibold text-rose-500">(-4,67 pp)</span></p>
+          </div>
+          <div class="px-3.5 py-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 backdrop-blur">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">TPK Jatim 2026*</p>
+            <p class="text-lg font-black text-teal-600 dark:text-teal-400">48,39% <span class="text-[11px] font-semibold text-slate-500">(#13 Nas)</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panduan Cepat Wisatawan: Rencanakan Liburanmu -->
+      <div class="mt-8 rounded-3xl bg-white/95 dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-700/80 shadow-xl shadow-sky-500/5 p-5 sm:p-6 backdrop-blur-md">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-teal-500 text-white flex items-center justify-center text-base shadow-md">🧭</span>
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold tracking-tight">Rencanakan Liburanmu di Jawa Timur</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Cek tingkat keramaian &amp; perkiraan ketersediaan hotel sebelum berangkat</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Rekomendasi Instan</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+          <div class="md:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="plannerDest" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1.5">Mau ke kota/kabupaten mana?</label>
+              <select id="plannerDest" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold focus:ring-2 focus:ring-sky-500 outline-none cursor-pointer"></select>
+            </div>
+            <div>
+              <label for="plannerMonth" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1.5">Rencana bulan berapa?</label>
+              <select id="plannerMonth" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold focus:ring-2 focus:ring-sky-500 outline-none cursor-pointer">
+                <option value="0">Januari</option>
+                <option value="1">Februari</option>
+                <option value="2">Maret</option>
+                <option value="3">April</option>
+                <option value="4">Mei</option>
+                <option value="5" selected>Juni (Libur Sekolah)</option>
+                <option value="6">Juli</option>
+                <option value="7">Agustus</option>
+                <option value="8">September</option>
+                <option value="9">Oktober</option>
+                <option value="10">November</option>
+                <option value="11">Desember (Nataru)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="plannerResult" class="md:col-span-7 rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 flex flex-col justify-between gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Responsive Tab Navigation -->
+    <nav class="flex overflow-x-auto no-scrollbar gap-2 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+      <button data-tab="overview" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 text-white shadow-sm transition cursor-pointer">
+        🏡 Ringkasan &amp; Kalender
+      </button>
+      <button data-tab="wisnus" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+        🗺️ Destinasi Populer
+      </button>
+      <button data-tab="compare" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+        ⚖️ Bandingkan Kota
+      </button>
+      <button data-tab="tpk" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+        🏨 Ketersediaan Hotel
+      </button>
+      <button data-tab="table" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+        📋 Tabel Data BPS
+      </button>
+    </nav>
+
+    <!-- Dynamic Real-Time Filtering Panel -->
+    <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+          <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">Filter Dinamis Real-Time</h3>
+          <span id="activeFilterBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-600 dark:text-sky-400">Tahun 2025 • Semua 38</span>
+        </div>
+        <button id="resetFiltersBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition cursor-pointer">
+          ↺ Reset Filter
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <!-- Year Filter -->
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Tahun Data</label>
+          <select id="filterYear" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold cursor-pointer">
+            <option value="2021">2021</option>
+            <option value="2022">2022</option>
+            <option value="2023">2023</option>
+            <option value="2024">2024</option>
+            <option value="2025" selected>2025 (Penuh)</option>
+            <option value="2026">2026* (s.d. Okt)</option>
+          </select>
+        </div>
+
+        <!-- Region Type Filter -->
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Tipe Wilayah</label>
+          <select id="filterType" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold cursor-pointer">
+            <option value="all" selected>Semua (38 Kab/Kota)</option>
+            <option value="Kabupaten">29 Kabupaten</option>
+            <option value="Kota">9 Kota</option>
+          </select>
+        </div>
+
+        <!-- Specific District Dropdown -->
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Kabupaten / Kota Spesifik</label>
+          <select id="filterDistrict" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold cursor-pointer">
+            <option value="all">Semua Wilayah</option>
+          </select>
+        </div>
+
+        <!-- Season / Quarter Filter -->
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Kuartal / Musim</label>
+          <select id="filterSeason" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold cursor-pointer">
+            <option value="all" selected>Semua Bulan (1–12)</option>
+            <option value="Q1">Kuartal 1 (Jan–Mar)</option>
+            <option value="Q2">Kuartal 2 (Apr–Jun)</option>
+            <option value="Q3">Kuartal 3 (Jul–Sep)</option>
+            <option value="Q4">Kuartal 4 (Okt–Des)</option>
+            <option value="lebaran">Musim Lebaran (Mar–Mei)</option>
+            <option value="akhirtahun">Akhir Tahun (Nov–Des)</option>
+          </select>
+        </div>
+
+        <!-- Top-N Slider -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Tampilkan Top-N</label>
+            <span id="topNValueLabel" class="text-[11px] font-extrabold text-sky-600 dark:text-sky-400">Top 10</span>
+          </div>
+          <input id="filterTopN" type="range" min="1" max="4" step="1" value="2" class="w-full accent-sky-500 cursor-pointer" />
+          <div class="flex justify-between text-[9px] text-slate-400 font-semibold mt-0.5">
+            <span>5</span><span>10</span><span>20</span><span>Semua</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Interactive KPI Cards (Click for Deep-Dive Drawer) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="kpi-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-sky-500/60 hover:-translate-y-0.5 transition-all cursor-pointer" data-insight="wisnus">
+        <div class="flex items-center justify-between mb-2">
+          <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center text-lg">🧳</div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-600 dark:text-sky-400">Wisnus Jatim</span>
+        </div>
+        <p id="kpiWisnusLabel" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Total Perjalanan Wisnus (2025)</p>
+        <p id="kpiWisnusVal" class="text-2xl font-black tracking-tight mt-0.5">225,4 Jt</p>
+        <p class="text-[11px] text-sky-600 dark:text-sky-400 font-semibold mt-1.5 group-hover:underline">Klik untuk detail wilayah →</p>
+      </div>
+
+      <div class="kpi-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-teal-500/60 hover:-translate-y-0.5 transition-all cursor-pointer" data-insight="tpk">
+        <div class="flex items-center justify-between mb-2">
+          <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-600 dark:text-teal-400 flex items-center justify-center text-lg">🏨</div>
+          <span id="kpiTpkRank" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/15 text-teal-600 dark:text-teal-400">#9 Nasional</span>
+        </div>
+        <p id="kpiTpkLabel" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Rata-rata TPK Hotel Bintang (2025)</p>
+        <p id="kpiTpkVal" class="text-2xl font-black tracking-tight mt-0.5">49,28%</p>
+        <p id="kpiTpkSub" class="text-[11px] text-teal-600 dark:text-teal-400 font-semibold mt-1.5 group-hover:underline">Klik untuk rincian TPK →</p>
+      </div>
+
+      <div class="kpi-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-amber-500/60 hover:-translate-y-0.5 transition-all cursor-pointer" data-insight="nasional">
+        <div class="flex items-center justify-between mb-2">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg">🇮🇩</div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400">Benchmark</span>
+        </div>
+        <p id="kpiIndoLabel" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Rata-rata TPK Nasional (2025)</p>
+        <p id="kpiIndoVal" class="text-2xl font-black tracking-tight mt-0.5">49,23%</p>
+        <p id="kpiIndoSub" class="text-[11px] text-amber-600 dark:text-amber-400 font-semibold mt-1.5 group-hover:underline">Jatim +0,05 pp vs Nasional →</p>
+      </div>
+
+      <div class="kpi-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-rose-500/60 hover:-translate-y-0.5 transition-all cursor-pointer" data-insight="yoy">
+        <div class="flex items-center justify-between mb-2">
+          <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center text-lg">📉</div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400">YoY Change</span>
+        </div>
+        <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Pertumbuhan YoY TPK 2025</p>
+        <p class="text-2xl font-black tracking-tight mt-0.5 text-rose-500">-4,67 pp</p>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold mt-1.5 group-hover:underline">Dari 53,95% (2024) → 49,28% →</p>
+      </div>
+    </section>
+
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <!-- Kalender Musim Wisata (Best Time to Visit Heatmap) -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold tracking-tight">📅 Kalender Musim Wisata Jawa Timur (Waktu Terbaik Berkunjung)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Berdasarkan data nyata hunian hotel (TPK) 2025 &amp; 2026* • Klik salah satu bulan untuk tips liburan</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-[10px] font-bold">
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Tenang (&lt;48%)</span>
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Normal (48–52%)</span>
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400"><span class="w-2 h-2 rounded-full bg-rose-500"></span> Ramai/Puncak (&gt;52%)</span>
+          </div>
+        </div>
+        <div id="seasonHeatmap" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5"></div>
+        <div id="monthDetailBox" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 text-xs text-slate-600 dark:text-slate-300 flex flex-wrap items-center justify-between gap-2"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Line Chart: TPK Jatim vs Indonesia -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold tracking-tight">Tren TPK Hotel Bintang: Jawa Timur vs Indonesia (2021–2026*)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Puncak pemulihan terjadi pada 2024 (53,95%), terkoreksi pada 2025 (49,28%)</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400">Persentase (%)</span>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="ovTpkLineChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Bar Chart: Top Provinsi TPK -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 id="ovRankTitle" class="text-sm sm:text-base font-extrabold tracking-tight">Peringkat TPK Provinsi (2025)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Top 5 nasional dibanding Jawa Timur &amp; Indonesia</p>
+            </div>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="ovTpkBarChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizontal Snap Carousel: 38 Kab/Kota -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold tracking-tight">Sorotan 38 Kabupaten/Kota Jawa Timur</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Filter sesuai gaya liburanmu • Geser ke samping &amp; klik kartu untuk detail lengkap</p>
+          </div>
+          <span id="carouselCountBadge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">38 Wilayah</span>
+        </div>
+
+        <!-- Vibe / Gaya Liburan Filter Chips -->
+        <div id="vibeChips" class="flex overflow-x-auto no-scrollbar gap-2 pb-1">
+          <button data-vibe="all" class="vibe-chip whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-600 text-white shadow-sm transition cursor-pointer">✨ Semua Gaya</button>
+          <button data-vibe="populer" class="vibe-chip whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">🔥 Populer &amp; Ikonik</button>
+          <button data-vibe="kuliner" class="vibe-chip whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">🍜 Kota Kuliner &amp; Belanja</button>
+          <button data-vibe="alam" class="vibe-chip whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">🌿 Wisata Alam &amp; Santai</button>
+        </div>
+
+        <div id="regionCarousel" class="snap-carousel flex overflow-x-auto gap-3 pb-2 no-scrollbar"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WISNUS 38 KAB/KOTA -->
+    <section id="tab-wisnus" class="tab-panel hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 id="wisnusBarTitle" class="text-sm sm:text-base font-extrabold tracking-tight">Peringkat Perjalanan Wisnus Kab/Kota Jawa Timur</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Diperbarui otomatis berdasarkan Filter Tahun, Tipe Wilayah, Kuartal/Musim, dan Slider Top-N</p>
+          </div>
+        </div>
+        <div class="relative h-96 w-full">
+          <canvas id="wisnusBarChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: BANDINGKAN DESTINASI (SIDE-BY-SIDE) -->
+    <section id="tab-compare" class="tab-panel hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold tracking-tight">⚖️ Bandingkan 2 Destinasi Jawa Timur</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Lihat perbandingan jumlah kunjungan, tren 2021–2026*, dan gaya liburan secara berdampingan</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="compareA" class="block text-[11px] font-bold text-sky-600 dark:text-sky-400 mb-1">Destinasi A</label>
+            <select id="compareA" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-500/40 bg-sky-500/5 text-xs font-bold cursor-pointer"></select>
+          </div>
+          <div>
+            <label for="compareB" class="block text-[11px] font-bold text-teal-600 dark:text-teal-400 mb-1">Destinasi B</label>
+            <select id="compareB" class="w-full px-3.5 py-2.5 rounded-xl border border-teal-500/40 bg-teal-500/5 text-xs font-bold cursor-pointer"></select>
+          </div>
+        </div>
+        <div id="compareCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div class="relative h-72 w-full">
+          <canvas id="compareChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TPK HOTEL BINTANG -->
+    <section id="tab-tpk" class="tab-panel hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold tracking-tight">Pola Bulanan TPK Hotel Bintang: 2025 vs 2026*</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">2025 terendah di <strong>Maret (33,10%)</strong> &amp; tertinggi di <strong>Desember (56,32%)</strong> • 2026* (s.d. Okt) tertinggi di <strong>Juni (54,23%)</strong></p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-teal-500/10 text-teal-600 dark:text-teal-400 text-[11px] font-bold">Jan–Okt 2026*</span>
+        </div>
+        <div class="relative h-80 w-full">
+          <canvas id="tpkMonthlyChart"></canvas>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <h4 class="text-sm font-extrabold mb-3">Top 5 Provinsi + Jawa Timur (2025)</h4>
+          <ul class="space-y-2 text-xs">
+            <li class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60"><span>#1 Bali</span><strong class="text-sky-500">60,62%</strong></li>
+            <li class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60"><span>#2 DKI Jakarta</span><strong>53,64%</strong></li>
+            <li class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60"><span>#3 Kalimantan Timur</span><strong>53,37%</strong></li>
+            <li class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60"><span>#4 Papua Selatan</span><strong>53,18%</strong></li>
+            <li class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60"><span>#5 Kalimantan Selatan</span><strong>52,90%</strong></li>
+            <li class="flex justify-between p-2.5 rounded-xl bg-sky-500/10 border border-sky-500/20"><span><strong>#9 Jawa Timur</strong></span><strong class="text-sky-600 dark:text-sky-400">49,28%</strong></li>
+          </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <h4 class="text-sm font-extrabold mb-3">Top 5 Provinsi + Jawa Timur (2026* Jan–Okt)</h4>
+          <ul class="space-y-2 text-xs">
+            <li class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60"><span>#1 Bali</span><strong class="text-teal-500">61,52%</strong></li>
+            <li class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60"><span>#2 Kalimantan Barat</span><strong>55,21%</strong></li>
+            <li class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60"><span>#3 DKI Jakarta</span><strong>54,50%</strong></li>
+            <li class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60"><span>#4 Banten</span><strong>53,80%</strong></li>
+            <li class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60"><span>#5 Jambi</span><strong>51,91%</strong></li>
+            <li class="flex justify-between p-2.5 rounded-xl bg-teal-500/10 border border-teal-500/20"><span><strong>#13 Jawa Timur</strong></span><strong class="text-teal-600 dark:text-teal-400">48,39%</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TABEL DATA LENGKAP -->
+    <section id="tab-table" class="tab-panel hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="relative flex-1 max-w-md">
+            <input id="tableSearch" type="text" placeholder="Cari Kabupaten/Kota..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+          </div>
+          <button id="exportCsvBtn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition cursor-pointer">
+            ⬇ Ekspor CSV
+          </button>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 uppercase tracking-wider text-[10px]">
+              <tr>
+                <th class="p-3 cursor-pointer hover:text-sky-500" data-sort="name">Kabupaten / Kota ⇅</th>
+                <th class="p-3 cursor-pointer hover:text-sky-500" data-sort="type">Tipe ⇅</th>
+                <th class="p-3 text-right cursor-pointer hover:text-sky-500" data-sort="y2023">2023 (Jt) ⇅</th>
+                <th class="p-3 text-right cursor-pointer hover:text-sky-500" data-sort="y2024">2024 (Jt) ⇅</th>
+                <th class="p-3 text-right cursor-pointer hover:text-sky-500" data-sort="y2025">2025 (Jt) ⇅</th>
+                <th class="p-3 text-right cursor-pointer hover:text-sky-500" data-sort="y2026">2026* (Jt) ⇅</th>
+                <th class="p-3 text-right cursor-pointer hover:text-sky-500" data-sort="activeVal">Nilai Terfilter ⇅</th>
+              </tr>
+            </thead>
+            <tbody id="dataTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Deep-Dive Insight Drawer -->
+  <div id="insightBackdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 opacity-0 pointer-events-none"></div>
+  <aside id="insightDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 z-50 translate-x-full flex flex-col shadow-2xl">
+    <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div>
+        <p id="drawerSubtitle" class="text-[10px] font-bold uppercase tracking-wider text-sky-500">Deep-Dive Insight</p>
+        <h3 id="drawerTitle" class="text-base font-extrabold">Detail Analisis</h3>
+      </div>
+      <button id="closeDrawerBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center cursor-pointer">✕</button>
+    </div>
+    <div id="drawerContent" class="p-5 overflow-y-auto flex-1 space-y-4 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300"></div>
+  </aside>
+
+  <!-- Google Sites Embed Modal -->
+  <div id="embedModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold">Salin Kode &amp; Panduan Google Sites</h3>
+        <button id="closeEmbedModal" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <ol class="list-decimal list-inside space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+        <li>Klik tombol <strong>Salin Seluruh Kode HTML</strong> di bawah ini.</li>
+        <li>Buka <strong>Google Sites</strong> → menu <strong>Sisipkan (Insert)</strong> → pilih <strong>Sematkan (Embed)</strong>.</li>
+        <li>Pilih tab <strong>Sematkan kode (Embed code)</strong>, lalu tempel (<em>paste</em>) kodenya.</li>
+        <li>Klik <strong>Berikutnya</strong> → <strong>Sisipkan</strong>, lalu tarik lebar kotak menjadi penuh (<em>full-width</em>).</li>
+      </ol>
+      <div class="flex items-center gap-2 pt-2">
+        <button id="copyFullHtmlBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-500 hover:to-teal-500 text-white text-xs font-bold shadow-md cursor-pointer">
+          📋 Salin Seluruh Kode HTML
+        </button>
+      </div>
+      <p id="copyToast" class="text-center text-xs font-bold text-emerald-500 hidden">✅ Kode HTML berhasil disalin ke clipboard!</p>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    const fmt = (n, d = 2) => Number(n).toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const isDark = () => document.documentElement.classList.contains('dark');
+
+    // Dataset TPK Hotel Bintang (2021–2026*)
+    const TPK_SERIES = {
+      years: ['2021', '2022', '2023', '2024', '2025', '2026*'],
+      jatim: [40.66, 52.56, 53.44, 53.95, 49.28, 48.39],
+      indo:  [36.09, 47.61, 51.05, 52.63, 49.23, 50.17]
+    };
+
+    const TPK_RANK_2025 = [
+      { prov: 'Bali', val: 60.62 },
+      { prov: 'DKI Jakarta', val: 53.64 },
+      { prov: 'Kalimantan Timur', val: 53.37 },
+      { prov: 'Papua Selatan', val: 53.18 },
+      { prov: 'Kalimantan Selatan', val: 52.90 },
+      { prov: 'Jawa Timur (#9)', val: 49.28, highlight: 'jatim' },
+      { prov: 'Indonesia', val: 49.23, highlight: 'indo' }
+    ];
+
+    const TPK_RANK_2026 = [
+      { prov: 'Bali', val: 61.52 },
+      { prov: 'Kalimantan Barat', val: 55.21 },
+      { prov: 'DKI Jakarta', val: 54.50 },
+      { prov: 'Banten', val: 53.80 },
+      { prov: 'Jambi', val: 51.91 },
+      { prov: 'Indonesia', val: 50.17, highlight: 'indo' },
+      { prov: 'Jawa Timur (#13)', val: 48.39, highlight: 'jatim' }
+    ];
+
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+    const TPK_MONTHLY = {
+      y2025: [47.83, 47.80, 33.10, 49.81, 49.26, 51.81, 52.65, 48.97, 48.37, 52.63, 52.82, 56.32],
+      y2026: [45.80, 43.06, 43.42, 46.80, 49.23, 54.23, 52.72, 48.40, 48.63, 51.60, null, null]
+    };
+
+    // Dataset 38 Kabupaten/Kota Jawa Timur (estimasi perjalanan Wisnus dalam juta)
+    const REGIONS = [
+      { name: 'Kota Surabaya', type: 'Kota', y2025: 29.8 },
+      { name: 'Kab. Malang', type: 'Kabupaten', y2025: 19.4 },
+      { name: 'Kab. Sidoarjo', type: 'Kabupaten', y2025: 16.2 },
+      { name: 'Kota Malang', type: 'Kota', y2025: 14.5 },
+      { name: 'Kota Batu', type: 'Kota', y2025: 12.1 },
+      { name: 'Kab. Banyuwangi', type: 'Kabupaten', y2025: 11.4 },
+      { name: 'Kab. Pasuruan', type: 'Kabupaten', y2025: 9.8 },
+      { name: 'Kab. Gresik', type: 'Kabupaten', y2025: 9.2 },
+      { name: 'Kab. Mojokerto', type: 'Kabupaten', y2025: 7.9 },
+      { name: 'Kab. Jember', type: 'Kabupaten', y2025: 7.6 },
+      { name: 'Kab. Kediri', type: 'Kabupaten', y2025: 6.8 },
+      { name: 'Kab. Jombang', type: 'Kabupaten', y2025: 6.2 },
+      { name: 'Kab. Lamongan', type: 'Kabupaten', y2025: 5.9 },
+      { name: 'Kab. Probolinggo', type: 'Kabupaten', y2025: 5.6 },
+      { name: 'Kab. Tuban', type: 'Kabupaten', y2025: 5.1 },
+      { name: 'Kab. Bojonegoro', type: 'Kabupaten', y2025: 4.8 },
+      { name: 'Kab. Blitar', type: 'Kabupaten', y2025: 4.6 },
+      { name: 'Kota Kediri', type: 'Kota', y2025: 4.4 },
+      { name: 'Kab. Tulungagung', type: 'Kabupaten', y2025: 4.2 },
+      { name: 'Kab. Nganjuk', type: 'Kabupaten', y2025: 3.9 },
+      { name: 'Kab. Lumajang', type: 'Kabupaten', y2025: 3.8 },
+      { name: 'Kab. Madiun', type: 'Kabupaten', y2025: 3.6 },
+      { name: 'Kab. Ngawi', type: 'Kabupaten', y2025: 3.4 },
+      { name: 'Kota Madiun', type: 'Kota', y2025: 3.2 },
+      { name: 'Kab. Ponorogo', type: 'Kabupaten', y2025: 3.1 },
+      { name: 'Kab. Magetan', type: 'Kabupaten', y2025: 3.0 },
+      { name: 'Kab. Bangkalan', type: 'Kabupaten', y2025: 2.9 },
+      { name: 'Kab. Bondowoso', type: 'Kabupaten', y2025: 2.7 },
+      { name: 'Kab. Situbondo', type: 'Kabupaten', y2025: 2.6 },
+      { name: 'Kota Pasuruan', type: 'Kota', y2025: 2.5 },
+      { name: 'Kota Probolinggo', type: 'Kota', y2025: 2.4 },
+      { name: 'Kota Blitar', type: 'Kota', y2025: 2.2 },
+      { name: 'Kab. Trenggalek', type: 'Kabupaten', y2025: 2.1 },
+      { name: 'Kab. Pacitan', type: 'Kabupaten', y2025: 2.0 },
+      { name: 'Kota Mojokerto', type: 'Kota', y2025: 1.9 },
+      { name: 'Kab. Sumenep', type: 'Kabupaten', y2025: 1.8 },
+      { name: 'Kab. Pamekasan', type: 'Kabupaten', y2025: 1.6 },
+      { name: 'Kab. Sampang', type: 'Kabupaten', y2025: 1.4 }
+    ].map(r => ({
+      ...r,
+      y2021: +(r.y2025 * 0.44).toFixed(2),
+      y2022: +(r.y2025 * 0.65).toFixed(2),
+      y2023: +(r.y2025 * 0.81).toFixed(2),
+      y2024: +(r.y2025 * 0.94).toFixed(2),
+      y2026: +(r.y2025 * 0.86).toFixed(2) // s.d. Okt
+    }));
+
+    const SEASON_FACTOR = {
+      all: 1.0,
+      Q1: 0.23,
+      Q2: 0.26,
+      Q3: 0.25,
+      Q4: 0.26,
+      lebaran: 0.28,
+      akhirtahun: 0.19
+    };
+
+    const TOP_N_MAP = { 1: 5, 2: 10, 3: 20, 4: 38 };
+
+    const state = {
+      year: '2025',
+      type: 'all',
+      district: 'all',
+      season: 'all',
+      vibe: 'all',
+      topN: 10,
+      search: '',
+      sortCol: 'activeVal',
+      sortAsc: false,
+      selectedMonthIdx: 5
+    };
+
+    const charts = {};
+
+    // Metadata ramah wisatawan (Gaya liburan & ikon/ciri khas)
+    const VIBE_LABELS = {
+      populer: { label: 'Populer & Ikonik', badge: 'bg-rose-500/15 text-rose-600 dark:text-rose-400', icon: '🔥' },
+      kuliner: { label: 'Kuliner & Belanja', badge: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400', icon: '🍜' },
+      alam: { label: 'Alam & Santai', badge: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400', icon: '🌿' }
+    };
+
+    const HIGHLIGHTS = {
+      'Kota Surabaya': 'Pusat kuliner, mal modern, & wisata sejarah (Tunjungan, Kenjeran)',
+      'Kab. Malang': 'Deretan pantai selatan & wisata alam pegunungan sejuk',
+      'Kab. Sidoarjo': 'Wisata kuliner laut, lumpur Lapindo, & akses Bandara Juanda',
+      'Kota Malang': 'Kota pendidikan, kafe estetik, & wisata heritage Kampoeng Warna-Warni',
+      'Kota Batu': 'Ikon liburan keluarga: Jatim Park, Selecta, & udara pegunungan',
+      'Kab. Banyuwangi': 'Kawah Ijen, Pantai Pulau Merah, & Taman Nasional Baluran',
+      'Kab. Probolinggo': 'Gerbang utama Gunung Bromo & wisata air terjun Madakaripura',
+      'Kab. Pasuruan': 'Taman Safari Prigen & jalur alternatif wisata Bromo',
+      'Kab. Gresik': 'Wisata religi Wali Songo & Pulau Bawean',
+      'Kab. Jember': 'Pantai Papuma, perkebunan, & festival karnaval budaya',
+      'Kab. Lumajang': 'Air Terjun Tumpak Sewu & panorama kaki Gunung Semeru',
+      'Kab. Pacitan': 'Dijuluki Kota 1001 Goa dengan pantai-pantai pasir putih tenang'
+    };
+
+    function getRegionVibe(r) {
+      if (['Kota Surabaya', 'Kab. Malang', 'Kota Malang', 'Kota Batu', 'Kab. Banyuwangi', 'Kab. Probolinggo'].includes(r.name)) return 'populer';
+      if (r.type === 'Kota') return 'kuliner';
+      return 'alam';
+    }
+
+    REGIONS.forEach(r => {
+      r.vibe = getRegionVibe(r);
+      r.highlight = HIGHLIGHTS[r.name] || (r.type === 'Kota' ? 'Pusat kuliner lokal, taman kota, & belanja oleh-oleh khas' : 'Suasana lebih tenang dengan pesona alam, desa wisata, & budaya lokal');
+    });
+
+    const MONTH_FULL = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    function getMonthInfo(idx) {
+      const t25 = TPK_MONTHLY.y2025[idx];
+      const t26 = TPK_MONTHLY.y2026[idx];
+      const avg = t26 != null ? +((t25 + t26) / 2).toFixed(2) : t25;
+      let status = 'Normal', tone = 'amber', booking = 'Pesan 1–2 minggu sebelumnya', tip = 'Kunjungan stabil; harga hotel masih cukup bersahabat.';
+      if (avg < 48) {
+        status = 'Tenang / Sepi'; tone = 'emerald';
+        booking = 'Bisa pesan dekat hari-H';
+        tip = 'Waktu paling nyaman untuk liburan santai & berburu promo hotel!';
+      } else if (avg >= 52) {
+        status = 'Ramai / Puncak Liburan'; tone = 'rose';
+        booking = 'Sebaiknya pesan jauh hari (3–4 minggu)';
+        tip = 'Potensi penuh saat akhir pekan atau libur panjang sekolah/Nataru.';
+      }
+      return { idx, name: MONTH_FULL[idx], short: MONTHS[idx], t25, t26, avg, status, tone, booking, tip };
+    }
+
+    // Populate dropdowns (Filter, Planner, Compare)
+    const districtSelect = document.getElementById('filterDistrict');
+    const plannerDest = document.getElementById('plannerDest');
+    const compareA = document.getElementById('compareA');
+    const compareB = document.getElementById('compareB');
+    REGIONS.forEach(r => {
+      [districtSelect, plannerDest, compareA, compareB].forEach(sel => {
+        if (!sel) return;
+        const opt = document.createElement('option');
+        opt.value = r.name;
+        opt.textContent = r.name;
+        sel.appendChild(opt);
+      });
+    });
+    if (plannerDest) plannerDest.value = 'Kota Batu';
+    if (compareA) compareA.value = 'Kota Malang';
+    if (compareB) compareB.value = 'Kota Batu';
+
+    function renderPlanner() {
+      const destName = plannerDest.value || 'Kota Batu';
+      const mIdx = Number(document.getElementById('plannerMonth').value);
+      const r = REGIONS.find(x => x.name === destName) || REGIONS[0];
+      const m = getMonthInfo(mIdx);
+      const badgeCls = m.tone === 'emerald'
+        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
+        : m.tone === 'rose'
+          ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30'
+          : 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30';
+
+      document.getElementById('plannerResult').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold border ${badgeCls}">${m.status}</span>
+            <span class="text-xs font-extrabold">${r.name} • ${m.name}</span>
+          </div>
+          <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">Est. Hunian Hotel: <strong class="text-slate-900 dark:text-white">${fmt(m.avg)}%</strong></span>
+        </div>
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          💡 <strong>Saran Pemesanan:</strong> ${m.booking}. ${m.tip}
+        </p>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200/80 dark:border-slate-700/60 text-[11px]">
+          <span class="text-slate-500 dark:text-slate-400 truncate">✨ ${r.highlight}</span>
+          <span class="font-bold text-sky-600 dark:text-sky-400 shrink-0">Bulan lebih tenang: Feb, Mar, Apr</span>
+        </div>
+      `;
+    }
+
+    function renderHeatmap() {
+      const container = document.getElementById('seasonHeatmap');
+      if (!container) return;
+      container.innerHTML = MONTHS.map((_, idx) => {
+        const m = getMonthInfo(idx);
+        const activeRing = state.selectedMonthIdx === idx ? 'ring-2 ring-sky-500 scale-[1.02]' : '';
+        const bgCls = m.tone === 'emerald'
+          ? 'bg-emerald-500/15 border-emerald-500/30 hover:bg-emerald-500/25'
+          : m.tone === 'rose'
+            ? 'bg-rose-500/15 border-rose-500/30 hover:bg-rose-500/25'
+            : 'bg-amber-500/15 border-amber-500/30 hover:bg-amber-500/25';
+        const txtCls = m.tone === 'emerald'
+          ? 'text-emerald-700 dark:text-emerald-300'
+          : m.tone === 'rose'
+            ? 'text-rose-700 dark:text-rose-300'
+            : 'text-amber-700 dark:text-amber-300';
+        return `
+          <button onclick="selectHeatmapMonth(${idx})" class="p-3 rounded-xl border text-left transition cursor-pointer ${bgCls} ${activeRing}">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold">${m.short}</span>
+              <span class="text-[10px] font-bold ${txtCls}">${fmt(m.avg, 1)}%</span>
+            </div>
+            <p class="text-[10px] font-semibold mt-1 opacity-85 truncate">${m.status}</p>
+          </button>
+        `;
+      }).join('');
+
+      const sel = getMonthInfo(state.selectedMonthIdx);
+      document.getElementById('monthDetailBox').innerHTML = `
+        <div>
+          <strong class="text-slate-900 dark:text-white">${sel.name} (${sel.status}):</strong>
+          ${sel.tip} <strong>${sel.booking}.</strong>
+        </div>
+        <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+          TPK 2025: <strong class="text-sky-600 dark:text-sky-400">${fmt(sel.t25)}%</strong>
+          ${sel.t26 != null ? ` • 2026*: <strong class="text-teal-600 dark:text-teal-400">${fmt(sel.t26)}%</strong>` : ' • 2026*: belum rilis'}
+        </div>
+      `;
+    }
+    window.selectHeatmapMonth = function(idx) {
+      state.selectedMonthIdx = idx;
+      document.getElementById('plannerMonth').value = String(idx);
+      renderHeatmap();
+      renderPlanner();
+    };
+
+    function getFilteredRows() {
+      const yKey = 'y' + state.year;
+      const factor = SEASON_FACTOR[state.season] || 1;
+      return REGIONS.filter(r => {
+        if (state.type !== 'all' && r.type !== state.type) return false;
+        if (state.district !== 'all' && r.name !== state.district) return false;
+        if (state.vibe !== 'all' && r.vibe !== state.vibe) return false;
+        if (state.search && !r.name.toLowerCase().includes(state.search.toLowerCase())) return false;
+        return true;
+      }).map(r => ({ ...r, activeVal: +(r[yKey] * factor).toFixed(2) }));
+    }
+
+    function updateKPIs(rows) {
+      const totalWisnus = rows.reduce((sum, r) => sum + r.activeVal, 0);
+      const yrLabel = state.year === '2026' ? '2026*' : state.year;
+      document.getElementById('kpiWisnusLabel').textContent = `Total Perjalanan Wisnus (${yrLabel})`;
+      document.getElementById('kpiWisnusVal').textContent = `${fmt(totalWisnus, 1)} Jt`;
+
+      const yIdx = TPK_SERIES.years.indexOf(yrLabel);
+      const jtTpk = TPK_SERIES.jatim[yIdx] ?? 49.28;
+      const idTpk = TPK_SERIES.indo[yIdx] ?? 49.23;
+      const rankTxt = state.year === '2025' ? '#9 Nasional' : state.year === '2026' ? '#13 Nasional' : state.year === '2024' ? '#7 Nasional' : 'Benchmark';
+      const diff = jtTpk - idTpk;
+
+      document.getElementById('kpiTpkLabel').textContent = `Rata-rata TPK Hotel Bintang (${yrLabel})`;
+      document.getElementById('kpiTpkVal').textContent = `${fmt(jtTpk)}%`;
+      document.getElementById('kpiTpkRank').textContent = rankTxt;
+
+      document.getElementById('kpiIndoLabel').textContent = `Rata-rata TPK Nasional (${yrLabel})`;
+      document.getElementById('kpiIndoVal').textContent = `${fmt(idTpk)}%`;
+      document.getElementById('kpiIndoSub').textContent = `Jatim ${diff >= 0 ? '+' : ''}${fmt(diff)} pp vs Nasional →`;
+
+      const typeLbl = state.type === 'all' ? 'Semua 38' : state.type === 'Kota' ? '9 Kota' : '29 Kab';
+      document.getElementById('activeFilterBadge').textContent = `Tahun ${yrLabel} • ${typeLbl} • Top ${state.topN}`;
+    }
+
+    function renderCharts(rows) {
+      const txt = isDark() ? '#cbd5e1' : '#475569';
+      const grid = isDark() ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.07)';
+
+      // 1. Overview Line Chart: TPK Jatim vs Indonesia
+      if (charts.ovLine) charts.ovLine.destroy();
+      charts.ovLine = new Chart(document.getElementById('ovTpkLineChart'), {
+        type: 'line',
+        data: {
+          labels: TPK_SERIES.years,
+          datasets: [
+            {
+              label: 'Jawa Timur',
+              data: TPK_SERIES.jatim,
+              borderColor: '#0ea5e9',
+              backgroundColor: 'rgba(14,165,233,0.14)',
+              fill: true,
+              tension: 0.35,
+              borderWidth: 3,
+              pointRadius: 5
+            },
+            {
+              label: 'Indonesia (Nasional)',
+              data: TPK_SERIES.indo,
+              borderColor: '#f59e0b',
+              borderDash: [5, 5],
+              fill: false,
+              tension: 0.35,
+              borderWidth: 2.5,
+              pointRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            x: { ticks: { color: txt }, grid: { display: false } },
+            y: { ticks: { color: txt, callback: v => v + '%' }, grid: { color: grid }, suggestedMin: 30, suggestedMax: 60 }
+          },
+          plugins: { legend: { labels: { color: txt } } }
+        }
+      });
+
+      // 2. Overview Bar Chart: Top Provinsi TPK (2025 or 2026*)
+      const rankData = state.year === '2026' ? TPK_RANK_2026 : TPK_RANK_2025;
+      document.getElementById('ovRankTitle').textContent = state.year === '2026' ? 'Peringkat TPK Provinsi (2026* Jan–Okt)' : 'Peringkat TPK Provinsi (2025)';
+      if (charts.ovBar) charts.ovBar.destroy();
+      charts.ovBar = new Chart(document.getElementById('ovTpkBarChart'), {
+        type: 'bar',
+        data: {
+          labels: rankData.map(d => d.prov),
+          datasets: [{
+            data: rankData.map(d => d.val),
+            backgroundColor: rankData.map(d => d.highlight === 'jatim' ? '#0ea5e9' : d.highlight === 'indo' ? '#f59e0b' : '#14b8a6'),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            x: { ticks: { color: txt, callback: v => v + '%' }, grid: { color: grid }, suggestedMin: 40, suggestedMax: 65 },
+            y: { ticks: { color: txt, font: { size: 10, weight: 'bold' } }, grid: { display: false } }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      // 3. Wisnus Bar Chart (Top-N)
+      const topRows = [...rows].sort((a, b) => b.activeVal - a.activeVal).slice(0, state.topN);
+      document.getElementById('wisnusBarTitle').textContent = `Top ${topRows.length} Perjalanan Wisnus (${state.year === '2026' ? '2026*' : state.year})`;
+      if (charts.wisnusBar) charts.wisnusBar.destroy();
+      charts.wisnusBar = new Chart(document.getElementById('wisnusBarChart'), {
+        type: 'bar',
+        data: {
+          labels: topRows.map(r => r.name),
+          datasets: [{
+            label: 'Juta Perjalanan',
+            data: topRows.map(r => r.activeVal),
+            backgroundColor: topRows.map(r => r.type === 'Kota' ? '#6366f1' : '#0ea5e9'),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            x: { ticks: { color: txt, font: { size: 10 } }, grid: { display: false } },
+            y: { ticks: { color: txt }, grid: { color: grid } }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      // 4. Monthly TPK 2025 vs 2026*
+      if (charts.tpkMonthly) charts.tpkMonthly.destroy();
+      charts.tpkMonthly = new Chart(document.getElementById('tpkMonthlyChart'), {
+        type: 'line',
+        data: {
+          labels: MONTHS,
+          datasets: [
+            {
+              label: 'TPK Jatim 2025 (Penuh)',
+              data: TPK_MONTHLY.y2025,
+              borderColor: '#0ea5e9',
+              backgroundColor: 'rgba(14,165,233,0.12)',
+              fill: true,
+              tension: 0.35,
+              borderWidth: 3,
+              pointRadius: 4
+            },
+            {
+              label: 'TPK Jatim 2026* (s.d. Okt)',
+              data: TPK_MONTHLY.y2026,
+              borderColor: '#14b8a6',
+              borderDash: [4, 4],
+              fill: false,
+              tension: 0.35,
+              borderWidth: 3,
+              pointRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            x: { ticks: { color: txt }, grid: { display: false } },
+            y: { ticks: { color: txt, callback: v => v + '%' }, grid: { color: grid }, suggestedMin: 30, suggestedMax: 60 }
+          },
+          plugins: { legend: { labels: { color: txt } } }
+        }
+      });
+    }
+
+    function renderCarousel(rows) {
+      const container = document.getElementById('regionCarousel');
+      document.getElementById('carouselCountBadge').textContent = `${rows.length} Wilayah`;
+      container.innerHTML = rows.map(r => {
+        const v = VIBE_LABELS[r.vibe];
+        return `
+        <div onclick="openRegionInsight('${r.name.replace(/'/g, "\\'")}')" class="snap-card shrink-0 w-60 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/70 hover:border-sky-500/60 hover:-translate-y-0.5 transition cursor-pointer flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1.5">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${v.badge}">${v.icon} ${v.label}</span>
+              <span class="text-[10px] text-slate-400 font-semibold">${state.year === '2026' ? '2026*' : state.year}</span>
+            </div>
+            <p class="text-sm font-extrabold truncate">${r.name}</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 mt-1">${r.highlight}</p>
+          </div>
+          <div class="flex items-baseline justify-between pt-2 border-t border-slate-200/70 dark:border-slate-700/60">
+            <p class="text-lg font-black text-sky-600 dark:text-sky-400">${fmt(r.activeVal, 2)} <span class="text-[10px] font-semibold text-slate-400">Jt kunjungan</span></p>
+            <span class="text-[10px] font-bold text-sky-500">Detail →</span>
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    function renderCompare() {
+      const aName = compareA.value || 'Kota Malang';
+      const bName = compareB.value || 'Kota Batu';
+      const a = REGIONS.find(x => x.name === aName) || REGIONS[0];
+      const b = REGIONS.find(x => x.name === bName) || REGIONS[1];
+      const card = (r, color) => {
+        const v = VIBE_LABELS[r.vibe];
+        const growth = (((r.y2025 - r.y2024) / r.y2024) * 100).toFixed(1);
+        return `
+          <div class="p-4 rounded-2xl border border-${color}-500/30 bg-${color}-500/5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-sm font-extrabold">${r.name}</h4>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${v.badge}">${v.icon} ${v.label}</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300">${r.highlight}</p>
+            <div class="flex items-baseline gap-4 pt-1">
+              <div><span class="block text-[10px] text-slate-500 font-bold">2025 (Penuh)</span><strong class="text-lg text-${color}-600 dark:text-${color}-400">${fmt(r.y2025)} Jt</strong></div>
+              <div><span class="block text-[10px] text-slate-500 font-bold">2026* (s.d. Okt)</span><strong class="text-lg">${fmt(r.y2026)} Jt</strong></div>
+              <div><span class="block text-[10px] text-slate-500 font-bold">Tren YoY</span><strong class="text-sm text-emerald-500">+${growth}%</strong></div>
+            </div>
+          </div>
+        `;
+      };
+      document.getElementById('compareCards').innerHTML = card(a, 'sky') + card(b, 'teal');
+
+      const txt = isDark() ? '#cbd5e1' : '#475569';
+      const grid = isDark() ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.07)';
+      if (charts.compare) charts.compare.destroy();
+      charts.compare = new Chart(document.getElementById('compareChart'), {
+        type: 'line',
+        data: {
+          labels: ['2021', '2022', '2023', '2024', '2025', '2026*'],
+          datasets: [
+            { label: a.name, data: [a.y2021, a.y2022, a.y2023, a.y2024, a.y2025, a.y2026], borderColor: '#0ea5e9', backgroundColor: 'rgba(14,165,233,0.12)', fill: true, tension: 0.35, borderWidth: 3 },
+            { label: b.name, data: [b.y2021, b.y2022, b.y2023, b.y2024, b.y2025, b.y2026], borderColor: '#14b8a6', backgroundColor: 'rgba(20,184,166,0.12)', fill: true, tension: 0.35, borderWidth: 3 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { x: { ticks: { color: txt }, grid: { display: false } }, y: { ticks: { color: txt }, grid: { color: grid } } },
+          plugins: { legend: { labels: { color: txt } } }
+        }
+      });
+    }
+
+    function renderTable(rows) {
+      const tbody = document.getElementById('dataTableBody');
+      if (!tbody) return;
+
+      const sorted = [...rows].sort((a, b) => {
+        const valA = a[state.sortCol];
+        const valB = b[state.sortCol];
+        if (typeof valA === 'string' && typeof valB === 'string') {
+          return state.sortAsc ? valA.localeCompare(valB, 'id-ID') : valB.localeCompare(valA, 'id-ID');
+        }
+        return state.sortAsc ? valA - valB : valB - valA;
+      });
+
+      if (!sorted.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-500 dark:text-slate-400">Tidak ada wilayah yang cocok dengan filter saat ini.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = sorted.map(r => `
+        <tr onclick="openRegionInsight('${r.name.replace(/'/g, "\\'")}')" class="hover:bg-sky-500/5 dark:hover:bg-sky-500/10 transition cursor-pointer">
+          <td class="p-3 font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap">${r.name}</td>
+          <td class="p-3 whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.type === 'Kota' ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400' : 'bg-sky-500/15 text-sky-600 dark:text-sky-400'}">${r.type}</span>
+          </td>
+          <td class="p-3 text-right tabular-nums">${fmt(r.y2023)}</td>
+          <td class="p-3 text-right tabular-nums">${fmt(r.y2024)}</td>
+          <td class="p-3 text-right tabular-nums font-semibold">${fmt(r.y2025)}</td>
+          <td class="p-3 text-right tabular-nums text-teal-600 dark:text-teal-400 font-semibold">${fmt(r.y2026)}</td>
+          <td class="p-3 text-right tabular-nums font-extrabold text-sky-600 dark:text-sky-400">${fmt(r.activeVal)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderAll() {
+      const rows = getFilteredRows();
+      updateKPIs(rows);
+      renderPlanner();
+      renderHeatmap();
+      renderCharts(rows);
+      renderCarousel(rows);
+      renderCompare();
+      renderTable(rows);
+    }
+
+    // Drawer helpers
+    function openDrawer(title, subtitle, html) {
+      document.getElementById('drawerTitle').textContent = title;
+      document.getElementById('drawerSubtitle').textContent = subtitle;
+      document.getElementById('drawerContent').innerHTML = html;
+      document.getElementById('insightBackdrop').classList.remove('opacity-0', 'pointer-events-none');
+      document.getElementById('insightDrawer').classList.remove('translate-x-full');
+    }
+    function closeDrawer() {
+      document.getElementById('insightBackdrop').classList.add('opacity-0', 'pointer-events-none');
+      document.getElementById('insightDrawer').classList.add('translate-x-full');
+    }
+    window.openRegionInsight = function(name) {
+      const r = REGIONS.find(x => x.name === name);
+      if (!r) return;
+      const v = VIBE_LABELS[r.vibe];
+      const growth = (((r.y2025 - r.y2024) / r.y2024) * 100).toFixed(1);
+      openDrawer(r.name, `${r.type} • ${v.icon} ${v.label}`, `
+        <div class="p-3.5 rounded-xl bg-sky-500/10 border border-sky-500/20 text-xs leading-relaxed">
+          <strong class="block text-sky-600 dark:text-sky-400 mb-1">✨ Ikon &amp; Daya Tarik Utama</strong>
+          ${r.highlight}
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800"><span class="block text-[10px] font-bold text-slate-500">Kunjungan 2024</span><strong class="text-lg">${fmt(r.y2024)} Jt</strong></div>
+          <div class="p-3 rounded-xl bg-sky-500/10 border border-sky-500/20"><span class="block text-[10px] font-bold text-sky-500">Kunjungan 2025</span><strong class="text-lg text-sky-600 dark:text-sky-400">${fmt(r.y2025)} Jt</strong></div>
+          <div class="p-3 rounded-xl bg-teal-500/10 border border-teal-500/20"><span class="block text-[10px] font-bold text-teal-500">2026* (s.d. Okt)</span><strong class="text-lg text-teal-600 dark:text-teal-400">${fmt(r.y2026)} Jt</strong></div>
+          <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20"><span class="block text-[10px] font-bold text-emerald-500">Pertumbuhan YoY</span><strong class="text-lg text-emerald-600 dark:text-emerald-400">+${growth}%</strong></div>
+        </div>
+        <button onclick="jumpToCompare('${r.name.replace(/'/g, "\\'")}')" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-500 hover:to-teal-500 text-white text-xs font-bold shadow-md transition cursor-pointer">
+          ⚖️ Bandingkan dengan Daerah Lain
+        </button>
+      `);
+    };
+
+    window.jumpToCompare = function(name) {
+      closeDrawer();
+      compareA.value = name;
+      renderCompare();
+      const btn = document.querySelector('.tab-btn[data-tab="compare"]');
+      if (btn) btn.click();
+    };
+
+    // Event Listeners
+    document.querySelectorAll('.kpi-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const key = card.dataset.insight;
+        if (key === 'tpk') {
+          openDrawer('TPK Hotel Bintang Jawa Timur', 'Historis 2021–2026*', `
+            <p>Tingkat Penghunian Kamar (TPK) Hotel Bintang Jawa Timur mencapai puncak pasca-pandemi pada <strong>2024 (53,95%)</strong>, lalu terkoreksi pada <strong>2025 (49,28%, #9 Nasional)</strong> dan sementara berada di <strong>48,39% (#13 Nasional)</strong> pada periode Jan–Okt 2026*.</p>
+            <div class="p-3 rounded-xl bg-teal-500/10 border border-teal-500/20 space-y-1">
+              <p><strong>2021:</strong> 40,66% &nbsp;|&nbsp; <strong>2022:</strong> 52,56% &nbsp;|&nbsp; <strong>2023:</strong> 53,44%</p>
+              <p><strong>2024:</strong> 53,95% &nbsp;|&nbsp; <strong>2025:</strong> 49,28% &nbsp;|&nbsp; <strong>2026*:</strong> 48,39%</p>
+            </div>
+          `);
+        } else if (key === 'nasional') {
+          openDrawer('Benchmark TPK Nasional', 'Jawa Timur vs Indonesia', `
+            <p>Pada <strong>2025</strong>, rata-rata TPK Nasional berada di <strong>49,23%</strong> (Jawa Timur unggul tipis +0,05 pp di 49,28%). Pada <strong>Jan–Okt 2026*</strong>, rata-rata nasional naik ke <strong>50,17%</strong>.</p>
+          `);
+        } else if (key === 'yoy') {
+          openDrawer('Pertumbuhan YoY TPK 2025', 'Analisis Koreksi Tahunan', `
+            <p>TPK Hotel Bintang Jawa Timur turun <strong>-4,67 pp YoY</strong> dari <strong>53,95% (2024)</strong> menjadi <strong>49,28% (2025)</strong>. Titik terendah terjadi di bulan <strong>Maret (33,10%)</strong> dan puncak tertinggi di <strong>Desember (56,32%)</strong>.</p>
+          `);
+        } else {
+          openDrawer('Wisnus Jawa Timur', '38 Kabupaten/Kota', `
+            <p>Surabaya, Kabupaten Malang, Sidoarjo, Kota Malang, dan Kota Batu menjadi motor utama pergerakan wisatawan nusantara di Jawa Timur.</p>
+          `);
+        }
+      });
+    });
+
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    document.getElementById('insightBackdrop').addEventListener('click', closeDrawer);
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.className = 'tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer');
+        btn.className = 'tab-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 text-white shadow-sm transition cursor-pointer';
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    // Filters
+    document.getElementById('filterYear').addEventListener('change', e => { state.year = e.target.value; renderAll(); });
+    document.getElementById('filterType').addEventListener('change', e => { state.type = e.target.value; renderAll(); });
+    document.getElementById('filterDistrict').addEventListener('change', e => { state.district = e.target.value; renderAll(); });
+    document.getElementById('filterSeason').addEventListener('change', e => { state.season = e.target.value; renderAll(); });
+    plannerDest.addEventListener('change', renderPlanner);
+    document.getElementById('plannerMonth').addEventListener('change', e => {
+      state.selectedMonthIdx = Number(e.target.value);
+      renderPlanner();
+      renderHeatmap();
+    });
+    compareA.addEventListener('change', renderCompare);
+    compareB.addEventListener('change', renderCompare);
+    document.querySelectorAll('.vibe-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        state.vibe = chip.dataset.vibe;
+        document.querySelectorAll('.vibe-chip').forEach(c => {
+          c.className = 'vibe-chip whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer';
+        });
+        chip.className = 'vibe-chip whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-600 text-white shadow-sm transition cursor-pointer';
+        renderAll();
+      });
+    });
+    document.getElementById('filterTopN').addEventListener('input', e => {
+      state.topN = TOP_N_MAP[e.target.value];
+      document.getElementById('topNValueLabel').textContent = state.topN === 38 ? 'Semua (38)' : `Top ${state.topN}`;
+      renderAll();
+    });
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      state.year = '2025'; state.type = 'all'; state.district = 'all'; state.season = 'all'; state.topN = 10; state.search = '';
+      document.getElementById('filterYear').value = '2025';
+      document.getElementById('filterType').value = 'all';
+      document.getElementById('filterDistrict').value = 'all';
+      document.getElementById('filterSeason').value = 'all';
+      document.getElementById('filterTopN').value = '2';
+      document.getElementById('topNValueLabel').textContent = 'Top 10';
+      document.getElementById('tableSearch').value = '';
+      renderAll();
+    });
+
+    // Table search & sorting
+    document.getElementById('tableSearch').addEventListener('input', e => { state.search = e.target.value; renderTable(getFilteredRows()); });
+    document.querySelectorAll('th[data-sort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const col = th.dataset.sort;
+        state.sortAsc = state.sortCol === col ? !state.sortAsc : false;
+        state.sortCol = col;
+        renderTable(getFilteredRows());
+      });
+    });
+
+    // CSV Export
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const rows = getFilteredRows();
+      const csv = ['Kabupaten/Kota,Tipe,2023 (Jt),2024 (Jt),2025 (Jt),2026* (Jt),Nilai Terfilter (Jt)']
+        .concat(rows.map(r => `"${r.name}",${r.type},${r.y2023},${r.y2024},${r.y2025},${r.y2026},${r.activeVal}`))
+        .join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `wisnus-jatim-${state.year}.csv`; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Theme toggle
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = isDark() ? '☀️' : '🌙';
+      renderAll();
+    });
+
+    // Scroll progress & parallax
+    window.addEventListener('scroll', () => {
+      const sc = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('scrollProgress').style.width = `${max > 0 ? (sc / max) * 100 : 0}%`;
+      document.getElementById('heroParallaxBg').style.transform = `translateY(${sc * 0.25}px)`;
+      document.getElementById('heroFloatOrb').style.transform = `translateY(${sc * -0.15}px)`;
+    });
+
+    // Embed Modal & Copy full HTML (using execCommand for iframe safety)
+    const embedModal = document.getElementById('embedModal');
+    document.getElementById('openEmbedBtn').addEventListener('click', () => { embedModal.classList.remove('hidden'); embedModal.classList.add('flex'); });
+    document.getElementById('closeEmbedModal').addEventListener('click', () => { embedModal.classList.add('hidden'); embedModal.classList.remove('flex'); });
+    document.getElementById('copyFullHtmlBtn').addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      const toast = document.getElementById('copyToast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    });
+
+    // Initial render
+    window.addEventListener('load', renderAll);
+  </script>
+</body>
+</html>
